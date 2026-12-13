@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+  <h1>
+    Newspaper list
+    <a href="{% url 'newspaper:newspaper-create' %}" class="btn btn-primary link-to-page">
+      Create
+    </a>
+  </h1>
+
+  <form method="get" action="" class="form-inline mb-3">
+    {{ search_form|crispy }}
+    <input class="btn btn-secondary ml-2" type="submit" value="Search">
+  </form>
+
+  {% if newspaper_list %}
+    <ul>
+      {% for newspaper in newspaper_list %}
+        <li>
+          <a href="{% url 'newspaper:newspaper-detail' pk=newspaper.id %}">{{ newspaper.id }}</a>
+          {{ newspaper.title }} ({{ newspaper.topic.name }})
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No newspapers found.</p>
+  {% endif %}
+{% endblock %}
