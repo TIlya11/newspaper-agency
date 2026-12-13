@@ -1,17 +1,44 @@
 {% extends "base.html" %}
 
-{% block content %}
-  <h1>Newspaper Agency Home</h1>
-  <p>Welcome to Best Newspaper Agency Ever!</p>
-  <h2>Dynamic content</h2>
-  <p>The Newspaper Agency has the following record counts:</p>
-  <ul>
-    <li><strong>Newspapers:</strong> {{ num_newspapers }}</li>
-    <li><strong>Redactors:</strong> {{ num_redactors }}</li>
-    <li><strong>Topics:</strong> {{ num_topics }}</li>
-  </ul>
+{% block main_class %}container-fluid px-0 pt-0 pb-5{% endblock %}
 
-  <p>You have visited this page
-    {{ num_visits }} time{{ num_visits|pluralize }}.
-  </p>
+{% block content %}
+<section class="hero-banner hero-banner--gradient d-flex align-items-center justify-content-center text-center text-white px-3">
+  <div class="container pb-5">
+    <h1 class="display-4 fw-bold mb-2">Newspaper Agency</h1>
+    <p class="lead mb-0 opacity-90">Welcome to Best Newspaper Agency Ever!</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="overlapping-sheet p-4 p-md-5">
+    <div class="row g-4 text-center">
+      <div class="col-12 col-md-4 border-md-end">
+        <div class="display-5 fw-bold text-gradient mb-1">{{ num_newspapers }}</div>
+        <div class="fw-semibold text-dark">Newspapers</div>
+        <div class="small text-muted">Published editions in catalog</div>
+      </div>
+
+      <div class="col-12 col-md-4 border-md-end">
+        <div class="display-5 fw-bold text-gradient mb-1">{{ num_redactors }}</div>
+        <div class="fw-semibold text-dark">Redactors</div>
+        <div class="small text-muted">Active editors and authors</div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="display-5 fw-bold text-gradient mb-1">{{ num_topics }}</div>
+        <div class="fw-semibold text-dark">Topics</div>
+        <div class="small text-muted">Editorial categories available</div>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <div class="text-center text-muted small">
+      You have visited this page
+      <span class="fw-semibold text-dark">{{ num_visits }}</span>
+      time{{ num_visits|pluralize }}.
+    </div>
+  </div>
+</section>
 {% endblock %}
