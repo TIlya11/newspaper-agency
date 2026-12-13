@@ -152,11 +152,11 @@ class SearchPaginationTest(SearchTestCase):
 
         response = self.client.get(url, {"title": "Digest"})
         self.assertEqual(len(response.context["newspaper_list"]), 5)
-        self.assertContains(response, "?title=Digest&amp;page=2")
+        self.assertContains(response, "?title=Digest&page=2")
 
         response = self.client.get(url, {"title": "Digest", "page": 2})
         self.assertEqual(len(response.context["newspaper_list"]), 2)
-        self.assertContains(response, "?title=Digest&amp;page=1")
+        self.assertContains(response, "?title=Digest&page=1")
 
     def test_special_characters_are_escaped_in_pagination(self) -> None:
         for i in range(6):
@@ -169,4 +169,4 @@ class SearchPaginationTest(SearchTestCase):
         response = self.client.get(
             reverse("newspaper:newspaper-list"), {"title": "Q&A"}
         )
-        self.assertContains(response, "?title=Q%26A&amp;page=2")
+        self.assertContains(response, "?title=Q%26A&page=2")

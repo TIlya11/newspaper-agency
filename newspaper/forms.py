@@ -47,6 +47,9 @@ class RedactorExperienceUpdateForm(forms.ModelForm):
         )
 
 
+RedactorYearsOfExperienceUpdateForm = RedactorExperienceUpdateForm
+
+
 def validate_years_of_experience(years_of_experience):
     if years_of_experience < 0:
         raise ValidationError("Years of experience cannot be negative")

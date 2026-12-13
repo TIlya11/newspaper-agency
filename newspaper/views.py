@@ -57,18 +57,17 @@ class SearchMixin:
 
 @login_required
 def index(request):
+    num_redactors = Redactor.objects.count()
+    num_newspapers = Newspaper.objects.count()
+    num_topics = Topic.objects.count()
 
-    number_redactors = Redactor.objects.count()
-    number_newspapers = Newspaper.objects.count()
-    number_topics = Topic.objects.count()
-
-    num_visits = request.session.get("num_visits", 0)
+    num_visits = request.session.get("num_visits", 0) + 1
     request.session["num_visits"] = num_visits
 
     context = {
-        "number_redactors": number_redactors,
-        "number_newspapers": number_newspapers,
-        "number_topics": number_topics,
+        "num_redactors": num_redactors,
+        "num_newspapers": num_newspapers,
+        "num_topics": num_topics,
         "num_visits": num_visits,
     }
 
@@ -153,12 +152,12 @@ class RedactorCreateView(LoginRequiredMixin, generic.CreateView):
 class RedactorExperienceUpdateView(LoginRequiredMixin, generic.UpdateView):
     model = Redactor
     form_class = RedactorExperienceUpdateForm
-    success_url = reverse_lazy("newspaper:newspaper-list")
+    success_url = reverse_lazy("newspaper:redactor-list")
 
 
 class RedactorDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = Redactor
-    success_url = reverse_lazy("newspaper:newspaper-list")
+    success_url = reverse_lazy("newspaper:redactor-list")
 
 
 @login_required

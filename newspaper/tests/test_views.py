@@ -122,12 +122,12 @@ class PrivateViewsTest(BaseNewspaperTestCase):
                 "content": "Some text",
                 "published_date": "2026-12-14",
                 "topic": self.topic.pk,
-                "redactors": [self.redactor.pk],
+                "publishers": [self.redactor.pk],
             },
         )
         self.assertRedirects(response, reverse("newspaper:newspaper-list"))
         newspaper = Newspaper.objects.get(title="New Release")
-        self.assertIn(self.redactor, newspaper.redactors.all())
+        self.assertIn(self.redactor, newspaper.publishers.all())
 
     def test_create_redactor(self) -> None:
         response = self.client.post(
@@ -191,10 +191,10 @@ class PrivateViewsTest(BaseNewspaperTestCase):
         )
 
         self.client.post(url)
-        self.assertIn(self.redactor, self.newspaper.redactors.all())
+        self.assertIn(self.redactor, self.newspaper.publishers.all())
 
         self.client.post(url)
-        self.assertNotIn(self.redactor, self.newspaper.redactors.all())
+        self.assertNotIn(self.redactor, self.newspaper.publishers.all())
 
     def test_toggle_assign_to_missing_newspaper_returns_404(self) -> None:
         response = self.client.post(
