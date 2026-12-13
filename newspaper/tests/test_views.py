@@ -30,8 +30,14 @@ class PublicAccessTest(BaseNewspaperTestCase):
             reverse("newspaper:newspaper-list"),
             reverse("newspaper:redactor-list"),
             reverse("newspaper:topic-list"),
-            reverse("newspaper:newspaper-detail", kwargs={"pk": self.newspaper.pk}),
-            reverse("newspaper:redactor-detail", kwargs={"pk": self.redactor.pk}),
+            reverse(
+                "newspaper:newspaper-detail",
+                kwargs={"pk": self.newspaper.pk},
+            ),
+            reverse(
+                "newspaper:redactor-detail",
+                kwargs={"pk": self.redactor.pk},
+            ),
         ]:
             with self.subTest(url=url):
                 response = self.client.get(url)
@@ -70,11 +76,17 @@ class PrivateViewsTest(BaseNewspaperTestCase):
 
     def test_detail_pages(self) -> None:
         response = self.client.get(
-            reverse("newspaper:newspaper-detail", kwargs={"pk": self.newspaper.pk})
+            reverse(
+                "newspaper:newspaper-detail",
+                kwargs={"pk": self.newspaper.pk},
+            )
         )
         self.assertContains(response, "Django 5 Guide")
         response = self.client.get(
-            reverse("newspaper:redactor-detail", kwargs={"pk": self.redactor.pk})
+            reverse(
+                "newspaper:redactor-detail",
+                kwargs={"pk": self.redactor.pk},
+            )
         )
         self.assertContains(response, "5")
 
@@ -136,7 +148,10 @@ class PrivateViewsTest(BaseNewspaperTestCase):
 
     def test_update_redactor_years_of_experience(self) -> None:
         response = self.client.post(
-            reverse("newspaper:redactor-update", kwargs={"pk": self.redactor.pk}),
+            reverse(
+                "newspaper:redactor-update",
+                kwargs={"pk": self.redactor.pk},
+            ),
             {"years_of_experience": 10},
         )
         self.assertRedirects(response, reverse("newspaper:redactor-list"))
@@ -153,18 +168,26 @@ class PrivateViewsTest(BaseNewspaperTestCase):
             reverse("newspaper:redactor-delete", kwargs={"pk": other.pk})
         )
         self.assertRedirects(response, reverse("newspaper:redactor-list"))
-        self.assertFalse(get_user_model().objects.filter(pk=other.pk).exists())
+        self.assertFalse(
+            get_user_model().objects.filter(pk=other.pk).exists()
+        )
 
     def test_delete_newspaper(self) -> None:
         response = self.client.post(
-            reverse("newspaper:newspaper-delete", kwargs={"pk": self.newspaper.pk})
+            reverse(
+                "newspaper:newspaper-delete",
+                kwargs={"pk": self.newspaper.pk},
+            )
         )
         self.assertRedirects(response, reverse("newspaper:newspaper-list"))
-        self.assertFalse(Newspaper.objects.filter(pk=self.newspaper.pk).exists())
+        self.assertFalse(
+            Newspaper.objects.filter(pk=self.newspaper.pk).exists()
+        )
 
     def test_toggle_assign_to_newspaper(self) -> None:
         url = reverse(
-            "newspaper:toggle-newspaper-assign", kwargs={"pk": self.newspaper.pk}
+            "newspaper:toggle-newspaper-assign",
+            kwargs={"pk": self.newspaper.pk},
         )
 
         self.client.post(url)
@@ -175,7 +198,10 @@ class PrivateViewsTest(BaseNewspaperTestCase):
 
     def test_toggle_assign_to_missing_newspaper_returns_404(self) -> None:
         response = self.client.post(
-            reverse("newspaper:toggle-newspaper-assign", kwargs={"pk": 9999})
+            reverse(
+                "newspaper:toggle-newspaper-assign",
+                kwargs={"pk": 9999},
+            )
         )
         self.assertEqual(response.status_code, 404)
 

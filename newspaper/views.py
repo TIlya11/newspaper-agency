@@ -38,7 +38,9 @@ class SearchMixin:
         queryset = super().get_queryset()
         value = self.get_search_value()
         if value:
-            queryset = queryset.filter(**{f"{self.search_field}__icontains": value})
+            queryset = queryset.filter(
+                **{f"{self.search_field}__icontains": value}
+            )
         return queryset
 
     def get_context_data(self, **kwargs):
