@@ -1,12 +1,15 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.db.models import ProtectedError
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse_lazy
 from django.utils.http import urlencode
 from django.views import generic
+from django.views.decorators.http import require_POST
 
-from .forms import (
+from newspaper.forms import (
     NewspaperForm,
     NewspaperSearchForm,
     RedactorCreationForm,
@@ -14,7 +17,7 @@ from .forms import (
     RedactorSearchForm,
     TopicSearchForm,
 )
-from .models import Newspaper, Redactor, Topic
+from newspaper.models import Newspaper, Redactor, Topic
 
 
 class SearchMixin:
@@ -53,6 +56,12 @@ class SearchMixin:
             urlencode({self.search_field: value}) if value else ""
         )
         return context
+
+
+class RedactorOwnerOrStaffMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        redactor = self.get_object()
+        return self.request.user == redactor or self.request.user.is_staff
 
 
 @login_required
@@ -98,6 +107,16 @@ class TopicUpdateView(LoginRequiredMixin, generic.UpdateView):
 class TopicDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = Topic
     success_url = reverse_lazy("newspaper:topic-list")
+
+    def form_valid(self, form):
+        try:
+            return super().form_valid(form)
+        except ProtectedError:
+            messages.error(
+                self.request,
+                "Cannot delete this topic because it has assigned newspapers.",
+            )
+            return HttpResponseRedirect(self.get_success_url())
 
 
 class NewspaperListView(LoginRequiredMixin, SearchMixin, generic.ListView):
@@ -149,18 +168,19 @@ class RedactorCreateView(LoginRequiredMixin, generic.CreateView):
     form_class = RedactorCreationForm
 
 
-class RedactorExperienceUpdateView(LoginRequiredMixin, generic.UpdateView):
+class RedactorExperienceUpdateView(RedactorOwnerOrStaffMixin, generic.UpdateView):
     model = Redactor
     form_class = RedactorExperienceUpdateForm
     success_url = reverse_lazy("newspaper:redactor-list")
 
 
-class RedactorDeleteView(LoginRequiredMixin, generic.DeleteView):
+class RedactorDeleteView(RedactorOwnerOrStaffMixin, generic.DeleteView):
     model = Redactor
     success_url = reverse_lazy("newspaper:redactor-list")
 
 
 @login_required
+@require_POST
 def toggle_assign_to_newspaper(request, pk):
     redactor = request.user
     newspaper = get_object_or_404(Newspaper, pk=pk)
