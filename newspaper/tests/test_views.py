@@ -159,11 +159,18 @@ class PrivateViewsTest(BaseNewspaperTestCase):
         self.assertEqual(self.redactor.years_of_experience, 10)
 
     def test_delete_redactor_redirects_to_list(self) -> None:
+        staff_user = get_user_model().objects.create_user(
+            username="staff_editor",
+            password="StrongPassword123!",
+            is_staff=True,
+            years_of_experience=3,
+        )
         other = get_user_model().objects.create_user(
             username="other_redactor",
             password="StrongPassword123!",
             years_of_experience=2,
         )
+        self.client.force_login(staff_user)
         response = self.client.post(
             reverse("newspaper:redactor-delete", kwargs={"pk": other.pk})
         )
