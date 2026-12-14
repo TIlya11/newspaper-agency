@@ -1,12 +1,14 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
+
 from newspaper.models import Newspaper, Redactor, Topic
 
 
 @admin.register(Redactor)
-class RedactorAdmin(admin.ModelAdmin):
+class RedactorAdmin(UserAdmin):
     list_display = UserAdmin.list_display + ("years_of_experience",)
-    search_fields = UserAdmin.fieldsets + (
+    search_fields = ("username", "first_name", "last_name")
+    fieldsets = UserAdmin.fieldsets + (
         ("Additional info", {"fields": ("years_of_experience",)}),
     )
     add_fieldsets = UserAdmin.add_fieldsets + (
