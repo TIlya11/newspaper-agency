@@ -1,5 +1,5 @@
 """
-WSGI newspaper-agency for newspaper-agency project.
+WSGI newspaper_agency for newspaper_agency project.
 
 It exposes the WSGI callable as a module-level variable named ``application``.
 
@@ -11,6 +11,6 @@ import os
 
 from django.core.wsgi import get_wsgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'newspaper-agency.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'newspaper_agency.settings')
 
 application = get_wsgi_application()
