@@ -4,8 +4,8 @@ from django.test import TestCase
 from newspaper.forms import (
     NewspaperSearchForm,
     RedactorCreationForm,
+    RedactorExperienceUpdateForm,
     RedactorSearchForm,
-    RedactorYearsOfExperienceUpdateForm,
     TopicSearchForm,
     validate_years_of_experience,
 )
@@ -18,7 +18,7 @@ class YearsOfExperienceValidationTest(TestCase):
     def test_invalid_years_of_experience(self) -> None:
         for value in [-1, -10]:
             with self.subTest(value=value):
-                form = RedactorYearsOfExperienceUpdateForm(
+                form = RedactorExperienceUpdateForm(
                     data={"years_of_experience": value}
                 )
                 self.assertFalse(form.is_valid())
@@ -34,7 +34,7 @@ class RedactorFormsTest(TestCase):
         )
 
     def test_years_of_experience_update_form_valid(self) -> None:
-        form = RedactorYearsOfExperienceUpdateForm(
+        form = RedactorExperienceUpdateForm(
             data={"years_of_experience": 8}, instance=self.redactor
         )
         self.assertTrue(form.is_valid())

@@ -168,7 +168,10 @@ class RedactorCreateView(LoginRequiredMixin, generic.CreateView):
     form_class = RedactorCreationForm
 
 
-class RedactorExperienceUpdateView(RedactorOwnerOrStaffMixin, generic.UpdateView):
+class RedactorExperienceUpdateView(
+    RedactorOwnerOrStaffMixin,
+    generic.UpdateView
+):
     model = Redactor
     form_class = RedactorExperienceUpdateForm
     success_url = reverse_lazy("newspaper:redactor-list")
