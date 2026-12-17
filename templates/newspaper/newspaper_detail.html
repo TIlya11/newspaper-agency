@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>
+    {{ newspaper.title }}
+    <a href="{% url 'newspaper:newspaper-delete' pk=newspaper.id %}" class="btn btn-danger link-to-page">
+      Delete
+    </a>
+
+    <a href="{% url 'newspaper:newspaper-update' pk=newspaper.id %}" class="btn btn-secondary link-to-page">
+      Update
+    </a>
+  </h1>
+  <p><strong>Topic:</strong> {{ newspaper.topic.name }}</p>
+  <p><strong>Published date:</strong> {{ newspaper.published_date }}</p>
+  <p>{{ newspaper.content }}</p>
+
+  <h1>
+    Redactors
+
+    {% if newspaper in user.newspapers.all %}
+      <form method="post" action="{% url 'newspaper:toggle-newspaper-assign' pk=newspaper.id %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger link-to-page">
+          Delete me from this newspaper
+        </button>
+      </form>
+    {% else %}
+      <form method="post" action="{% url 'newspaper:toggle-newspaper-assign' pk=newspaper.id %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success link-to-page">
+          Assign me to this newspaper
+        </button>
+      </form>
+    {% endif %}
+
+  </h1>
+  <hr>
+  <ul>
+    {% for redactor in newspaper.publishers.all %}
+      <li>{{ redactor.username }} ({{ redactor.first_name }} {{ redactor.last_name }})</li>
+    {% empty %}
+      <li>No redactors assigned yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

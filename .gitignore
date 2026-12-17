@@ -1,2 +1,9 @@
-.idea
-venv
+.idea/
+.vscode/
+*.iml
+.env
+venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+db.sqlite3

@@ -1,0 +1,97 @@
+body {
+  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.floating-navbar {
+  max-width: 1140px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(20, 20, 43, 0.12);
+}
+
+.btn-gradient {
+  background: linear-gradient(195deg, #ec407a 0%, #9c27b0 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(236, 64, 122, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-gradient:hover,
+.btn-gradient:focus {
+  color: #ffffff !important;
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(156, 39, 176, 0.4);
+}
+
+.hero-banner {
+  min-height: 260px;
+  padding-bottom: 48px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero-banner--gradient {
+  background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 45%, #be185d 100%) !important;
+  color: #ffffff;
+}
+
+.hero-banner--gradient h1,
+.hero-banner--gradient p {
+  color: #ffffff !important;
+}
+
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.55) 100%);
+}
+
+.hero-banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.overlapping-sheet {
+  margin-top: -24px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+}
+
+.login-gradient-panel {
+  background: linear-gradient(135deg, #f06292 0%, #ab47bc 55%, #7b1fa2 100%);
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #ab47bc;
+  box-shadow: 0 0 0 0.2rem rgba(171, 71, 188, 0.2);
+}
+
+.text-gradient {
+  background: linear-gradient(195deg, #ec407a 0%, #9c27b0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .border-md-end {
+    border-right: 1px solid #e9ecef;
+  }
+}
+
+.list-top-accent {
+  height: 6px;
+  background: linear-gradient(90deg, #1e1b4b 0%, #9c27b0 55%, #ec407a 100%);
+}
